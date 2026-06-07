@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET-FCE Blended English Test Paper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Global Typography and Green/White Academic Theme */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0fdf4; /* Tailwind green-50 */
+            color: #064e3b; /* Tailwind green-900 */
+        }
+        
+        /* Custom UI Elements */
+        .academic-input {
+            border: none;
+            border-bottom: 2px solid #166534; /* green-800 */
+            background-color: transparent;
+            padding: 0.25rem 0.5rem;
+            color: #064e3b;
+            outline: none;
+            transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .academic-input:focus {
+            border-bottom-color: #22c55e; /* green-500 */
+            background-color: #dcfce7; /* green-100 */
+        }
+        
+        .part-header {
+            background-color: #14532d; /* green-900 */
+            color: white;
+            padding: 0.75rem 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 0.25rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(20, 83, 45, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header {
+            border-bottom: 3px double #166534;
+            color: #14532d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 3rem;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reading-box {
+            background-color: white;
+            border: 1px solid #bbf7d0; /* green-200 */
+            border-left: 6px solid #166534; /* green-800 */
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .ted-card {
+            border: 2px solid #86efac; /* green-300 */
+            background-color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            position: relative;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Radio Button Styling */
+        input[type="radio"] {
+            accent-color: #166534;
+            transform: scale(1.2);
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .radio-label {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.2s;
+        }
+        .radio-label:hover {
+            background-color: #dcfce7;
+        }
+
+        .textarea-academic {
+            width: 100%;
+            border: 2px solid #86efac;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            background-color: #fdfdfd;
+            resize: vertical;
+        }
+        .textarea-academic:focus {
+            outline: none;
+            border-color: #166534;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+
+        /* Print formatting */
+        @media print {
+            #timer-container, #submit-btn, #download-btn-wrapper, .interactive-only { display: none !important; }
+            body { background-color: white; color: black; }
+            .shadow-xl, .shadow-2xl { box-shadow: none !important; border: 1px solid #ccc; }
+            .part-header { background-color: #eee !important; color: black !important; border: 1px solid black; }
+            .reading-box { border-left: 2px solid black; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen py-8 px-4">
+
+    <!-- Sticky Timer -->
+    <div id="timer-container" class="fixed top-4 right-4 bg-green-900 text-white px-6 py-3 rounded-full shadow-lg border-2 border-white z-50 flex items-center space-x-2 transition-colors duration-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="timer" class="text-xl font-bold tracking-widest">45:00</span>
+    </div>
+
+    <!-- Main Test Container -->
+    <div id="test-view" class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden border border-green-200">
+        
+        <!-- Header Section -->
+        <header class="bg-white border-b-4 border-green-900 p-8 text-center relative">
+            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-green-500 via-green-700 to-green-900"></div>
+            
+            <div class="flex justify-center mb-4 mt-2">
+                <!-- Academic Crest Graphic -->
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="#14532d" stroke="#86efac" stroke-width="2"/>
+                    <path d="M50 15 L80 30 L80 70 L50 85 L20 70 L20 30 Z" fill="white"/>
+                    <text x="50" y="55" font-family="'Times New Roman', serif" font-size="28" font-weight="bold" fill="#14532d" text-anchor="middle">EXAM</text>
+                    <path d="M35 65 L65 65" stroke="#14532d" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl font-extrabold text-green-950 tracking-wide uppercase mb-2">PET–FCE Blended English Test</h1>
+            <h3 class="text-lg text-green-700 italic mb-4">Based on TED-Ed style talks: Consciousness & Suffering • AI & Learning • Language Families</h3>
+            
+            <!-- Exam Info Table -->
+            <div class="max-w-3xl mx-auto bg-green-50 rounded-lg shadow-sm border border-green-200 overflow-hidden mb-6">
+                <div class="grid grid-cols-2 bg-green-900 text-white font-bold text-sm uppercase tracking-wider">
+                    <div class="p-3 text-center border-r border-green-800">Time Allowed</div>
+                    <div class="p-3 text-center">Total Marks</div>
+                </div>
+                <div class="grid grid-cols-2 font-bold text-xl text-green-950 bg-white">
+                    <div class="p-3 text-center border-r border-green-100">45 minutes</div>
+                    <div class="p-3 text-center border-r border-green-100">50</div>
+                </div>
+                <div class="bg-yellow-100 text-yellow-800 text-sm p-2 text-center border-t border-yellow-200 italic">
+                    <strong>Competitive Selection Note:</strong> Candidates scoring 80% or above (40/50) are eligible for top-performer consideration.
+                </div>
+            </div>
+
+            <!-- Candidate Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-4xl mx-auto border-t-2 border-dashed border-green-200 pt-6">
+                <div class="space-y-4">
+                    <div class="flex items-end">
+                        <label class="text-green-900 font-bold mr-3 whitespace-nowrap">Candidate Name:</label>
+                        <input type="text" id="candidateName" class="academic-input flex-grow" placeholder="Your full name">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-end">
+                        <label class="text-green-900 font-bold mr-3 whitespace-nowrap">Candidate No.:</label>
+                        <input type="text" id="candidateNo" class="academic-input flex-grow" placeholder="E.g. 001234">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 text-left text-sm text-green-900 bg-green-50 p-4 rounded border border-green-300 shadow-inner">
+                <strong>Instructions:</strong> Answer all questions. Write clearly. No dictionaries or electronic devices are allowed.
+            </div>
+        </header>
+
+        <form id="test-form" class="p-8 space-y-12 bg-white" onsubmit="event.preventDefault(); submitTest();">
+            
+            <!-- SECTION A -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                SECTION A — Reading & Use of English <span class="text-lg font-normal ml-auto">| 25 marks | Suggested time: 22 minutes</span>
+            </div>
+            <p class="italic text-lg">This section blends PET-style reading comprehension with FCE-style Use of English tasks. Choose or write the best answer.</p>
+            
+            <!-- Part 1 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 1: Multiple-choice cloze — AI and learning</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 1–6 (6 Marks)</span>
+                </div>
+                
+                <div class="reading-box bg-green-50 text-lg">
+                    <p>AI tools can give students answers instantly, but the talk warns that this convenience may <strong>(1)</strong> <select name="q1" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> the learning process. When students accept a machine’s first suggestion without checking it, they may be <strong>(2)</strong> <select name="q2" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> their own thinking. The speaker argues that education should value the <strong>(3)</strong> <select name="q3" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> of learning, not only the final grade. A helpful AI should offer productive resistance: it should sometimes ask questions, request evidence, or <strong>(4)</strong> <select name="q4" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> learners to do mental work. In this way, AI becomes an assistant rather than a <strong>(5)</strong> <select name="q5" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> for human judgement. The goal is not easier A+ results, but more <strong>(6)</strong> <select name="q6" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> thinking.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>1.</strong> A) strengthen &nbsp; B) weaken &nbsp; C) decorate &nbsp; D) translate</div>
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>2.</strong> A) offloading &nbsp; B) inventing &nbsp; C) celebrating &nbsp; D) measuring</div>
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>3.</strong> A) process &nbsp; B) certificate &nbsp; C) shortcut &nbsp; D) punishment</div>
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>4.</strong> A) prevent &nbsp; B) invite &nbsp; C) forcefully remove &nbsp; D) ignore</div>
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>5.</strong> A) replacement &nbsp; B) dictionary &nbsp; C) quotation &nbsp; D) timetable</div>
+                    <div class="bg-white p-3 border border-green-200 rounded shadow-sm"><strong>6.</strong> A) dependent &nbsp; B) critical &nbsp; C) automatic &nbsp; D) careless</div>
+                </div>
+            </section>
+
+            <!-- Part 2 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 2: Open cloze — Consciousness and identity</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 7–12 (6 Marks)</span>
+                </div>
+                <p class="italic mb-4 text-lg">For questions 7–12, write ONE word in each gap.</p>
+                
+                <div class="reading-box text-lg leading-loose">
+                    <p>The speaker suggests that we often identify ourselves <strong>(7)</strong> <input type="text" name="q7" class="academic-input w-24 text-center font-bold" autocomplete="off"> the voice in our heads. Yet beneath thoughts, emotions and perceptions, there may be a quieter feeling of existence: “I am”. According <strong>(8)</strong> <input type="text" name="q8" class="academic-input w-24 text-center font-bold" autocomplete="off"> the talk, suffering can arise when we believe we are separate individuals fighting the world. If attention is drawn away <strong>(9)</strong> <input type="text" name="q9" class="academic-input w-24 text-center font-bold" autocomplete="off"> mental noise, a person may notice awareness itself. This does not mean ignoring life; <strong>(10)</strong> <input type="text" name="q10" class="academic-input w-24 text-center font-bold" autocomplete="off"> means seeing life from a wider perspective. The speaker compares a person to a wave: the wave seems separate, <strong>(11)</strong> <input type="text" name="q11" class="academic-input w-24 text-center font-bold" autocomplete="off"> it is actually the ocean in motion. In this view, letting go <strong>(12)</strong> <input type="text" name="q12" class="academic-input w-24 text-center font-bold" autocomplete="off"> separation may change our priorities.</p>
+                </div>
+            </section>
+
+            <!-- Part 3 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 3: Word formation — How languages develop</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 13–17 (5 Marks)</span>
+                </div>
+                <p class="italic mb-4 text-lg">For questions 13–17, use the word in capitals to form a word that fits the gap.</p>
+
+                <table class="w-full text-left border-collapse border-2 border-green-900 shadow-sm bg-white">
+                    <thead class="bg-green-900 text-white">
+                        <tr>
+                            <th class="border border-green-900 p-3 w-12 text-center">No.</th>
+                            <th class="border border-green-900 p-3">Sentence</th>
+                            <th class="border border-green-900 p-3 w-40 text-center">Root Word</th>
+                            <th class="border border-green-900 p-3 w-48 text-center">Your Answer</th>
+                        </tr>
+                    </thead>
+                    <tbody class="leading-relaxed text-lg">
+                        <tr>
+                            <td class="border border-green-200 p-3 font-bold text-center">13</td>
+                            <td class="border border-green-200 p-3">Early human groups became isolated and developed different forms of <span class="inline-block w-8 border-b border-gray-400"></span>.</td>
+                            <td class="border border-green-200 p-3 text-center font-bold tracking-wider text-green-800 italic bg-green-50">(SPEAK)</td>
+                            <td class="border border-green-200 p-3 text-center"><input type="text" name="q13" class="academic-input w-full font-bold text-center" autocomplete="off"></td>
+                        </tr>
+                        <tr class="bg-green-50">
+                            <td class="border border-green-200 p-3 font-bold text-center">14</td>
+                            <td class="border border-green-200 p-3">Modern linguists look for regular sound <span class="inline-block w-8 border-b border-gray-400"></span> between related languages.</td>
+                            <td class="border border-green-200 p-3 text-center font-bold tracking-wider text-green-800 italic bg-white">(CORRESPOND)</td>
+                            <td class="border border-green-200 p-3 text-center"><input type="text" name="q14" class="academic-input w-full font-bold text-center bg-white" autocomplete="off"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-green-200 p-3 font-bold text-center">15</td>
+                            <td class="border border-green-200 p-3">Some similarities are <span class="inline-block w-8 border-b border-gray-400"></span> because words may be borrowed directly.</td>
+                            <td class="border border-green-200 p-3 text-center font-bold tracking-wider text-green-800 italic bg-green-50">(MISLEAD)</td>
+                            <td class="border border-green-200 p-3 text-center"><input type="text" name="q15" class="academic-input w-full font-bold text-center" autocomplete="off"></td>
+                        </tr>
+                        <tr class="bg-green-50">
+                            <td class="border border-green-200 p-3 font-bold text-center">16</td>
+                            <td class="border border-green-200 p-3">The distinction between a language and a dialect can be strongly <span class="inline-block w-8 border-b border-gray-400"></span>.</td>
+                            <td class="border border-green-200 p-3 text-center font-bold tracking-wider text-green-800 italic bg-white">(POLITICS)</td>
+                            <td class="border border-green-200 p-3 text-center"><input type="text" name="q16" class="academic-input w-full font-bold text-center bg-white" autocomplete="off"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-green-200 p-3 font-bold text-center">17</td>
+                            <td class="border border-green-200 p-3">Evidence becomes less <span class="inline-block w-8 border-b border-gray-400"></span> as linguists move further back in time.</td>
+                            <td class="border border-green-200 p-3 text-center font-bold tracking-wider text-green-800 italic bg-green-50">(CERTAIN)</td>
+                            <td class="border border-green-200 p-3 text-center"><input type="text" name="q17" class="academic-input w-full font-bold text-center" autocomplete="off"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Part 4 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 4: Multiple choice reading — Three talks, one theme</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 18–22 (5 Marks)</span>
+                </div>
+                <p class="italic mb-4 text-lg">Read the summary below. For questions 18–22, choose A, B, C or D.</p>
+                
+                <div class="reading-box bg-white text-lg">
+                    <p class="mb-2">The three talks examine how human beings make meaning. The first talk argues that suffering is intensified by the mind’s habit of producing imagined futures and a separate self. The second warns that AI can make education more efficient while weakening the effort that genuine learning requires. The third explains that languages diversify when communities migrate, separate and gradually change. Together, the talks show that human identity, learning and language are not fixed objects but evolving systems shaped by attention, environment and interaction.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+                    <div>
+                        <p class="font-bold mb-2">18. What do the three talks mainly have in common?</p>
+                        <label class="radio-label"><input type="radio" name="q18" value="A"> A. They reject science completely.</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="B"> B. They explore how human systems change.</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="C"> C. They prove that technology is dangerous.</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="D"> D. They argue that language began in one country.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">19. In the first talk, anxiety and regret are described as results of…</p>
+                        <label class="radio-label"><input type="radio" name="q19" value="A"> A. physical illness only.</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="B"> B. the mind comparing imagined realities with the present.</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="C"> C. language families becoming too complex.</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="D"> D. teachers giving too many grades.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">20. In the AI talk, “cognitive offloading” means…</p>
+                        <label class="radio-label"><input type="radio" name="q20" value="A"> A. using a machine to replace one’s own thinking.</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="B"> B. improving memory through repeated practice.</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="C"> C. studying without digital tools.</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="D"> D. speaking many languages.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">21. The language talk says grammar and basic vocabulary are useful because they are…</p>
+                        <label class="radio-label"><input type="radio" name="q21" value="A"> A. always identical in every language.</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="B"> B. less likely to be borrowed than random similar words.</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="C"> C. impossible to reconstruct.</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="D"> D. decided only by governments.</label>
+                    </div>
+                    <div class="md:col-span-2 border-t border-green-200 pt-4">
+                        <p class="font-bold mb-2">22. Which title best fits the combined set of talks?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <label class="radio-label"><input type="radio" name="q22" value="A"> A. The Future of Examinations</label>
+                            <label class="radio-label"><input type="radio" name="q22" value="B"> B. Human Minds, Machines and Meaning</label>
+                            <label class="radio-label"><input type="radio" name="q22" value="C"> C. Why One Language Is Enough</label>
+                            <label class="radio-label"><input type="radio" name="q22" value="D"> D. The End of Scientific Thinking</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 5 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 5: Gapped text — Productive resistance</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 23–25 (3 Marks)</span>
+                </div>
+                <p class="italic mb-4 text-lg">Three sentences have been removed from the text. Choose from A–E. There are two extra sentences.</p>
+                
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <div class="lg:w-2/3 reading-box text-lg text-justify mt-0">
+                        <p class="mb-3 leading-loose">
+                            A well-designed learning tool should not always make things effortless. 
+                            <strong>(23)</strong> 
+                            <select name="q23" class="academic-input w-16 text-center font-bold text-green-900 bg-green-50 shadow-sm border"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+                            If a student receives a polished answer immediately, the answer may look impressive but leave the student passive. 
+                            <strong>(24)</strong> 
+                            <select name="q24" class="academic-input w-16 text-center font-bold text-green-900 bg-green-50 shadow-sm border"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+                            In contrast, a tool that asks for reasons, examples or sources can slow the student down in a useful way. 
+                            <strong>(25)</strong> 
+                            <select name="q25" class="academic-input w-16 text-center font-bold text-green-900 bg-green-50 shadow-sm border"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+                            The challenge is to create enough resistance to strengthen thinking without making students abandon the task.
+                        </p>
+                    </div>
+
+                    <div class="lg:w-1/3">
+                        <table class="w-full text-left border-collapse border border-green-300 shadow-sm bg-white">
+                            <thead class="bg-green-800 text-white">
+                                <tr><th class="border border-green-300 p-2 text-center">Missing Sentences (A-E)</th></tr>
+                            </thead>
+                            <tbody class="text-md">
+                                <tr><td class="border border-green-300 p-3"><span class="font-bold text-green-800 pr-2">A</span> This is why some educators want AI to clarify, question and challenge before it answers.</td></tr>
+                                <tr><td class="border border-green-300 p-3 bg-green-50"><span class="font-bold text-green-800 pr-2">B</span> Languages are usually classified into families and branches.</td></tr>
+                                <tr><td class="border border-green-300 p-3"><span class="font-bold text-green-800 pr-2">C</span> The easiest path is not always the path that builds skill.</td></tr>
+                                <tr><td class="border border-green-300 p-3 bg-green-50"><span class="font-bold text-green-800 pr-2">D</span> A wave is not separate from the ocean.</td></tr>
+                                <tr><td class="border border-green-300 p-3"><span class="font-bold text-green-800 pr-2">E</span> That passivity is dangerous because learning depends on mental effort.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                SECTION B — Listening <span class="text-lg font-normal ml-auto">| 10 marks | Suggested time: 8 minutes</span>
+            </div>
+            
+            <!-- Interactive Audio Simulator -->
+            <div class="interactive-only bg-green-50 border border-green-300 rounded-lg p-5 mb-6 text-center">
+                <p class="font-bold text-green-900 mb-3">Self-Study Audio Simulator</p>
+                <p class="text-sm italic mb-4">In a live exam, an invigilator reads these extracts. For this digital test, click below to reveal the transcripts.</p>
+                <button type="button" onclick="document.getElementById('transcript-box').classList.toggle('hidden')" class="bg-green-700 text-white px-6 py-2 rounded shadow hover:bg-green-800 transition">Show / Hide Audio Transcripts</button>
+                
+                <div id="transcript-box" class="hidden mt-4 text-left bg-white p-4 border-2 border-dashed border-green-300 rounded text-sm space-y-3">
+                    <p><strong>Extract 1:</strong> The mind is a powerful prediction machine. It can imagine tomorrow, compare possible futures with the present, and guide behaviour. But when this tool becomes compulsive, it may create anxiety, regret and jealousy.</p>
+                    <p><strong>Extract 2:</strong> AI can personalize answers, but the speaker warns that easier answers are not the same as deeper learning. If students simply accept a generated response, they may give up the mental effort that builds skill.</p>
+                    <p><strong>Extract 3:</strong> Languages change when groups migrate, separate and live under different conditions. Linguists compare grammar, syntax and basic vocabulary to trace languages back to a protolanguage.</p>
+                    <p><strong>Extract 4:</strong> The speaker uses the image of a wave and the ocean. A wave may look separate, but it is really the ocean in motion. In the same way, the speaker suggests that human beings may be part of a larger energy.</p>
+                    <p><strong>Extract 5:</strong> Productive resistance means an AI should not always give an instant final answer. It may ask for clarification, evidence or examples so that learners continue doing the thinking themselves.</p>
+                </div>
+            </div>
+
+            <!-- Part 1 Listening -->
+            <section>
+                <div class="part-header">
+                    <span>Part 1: Short extracts</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 26–30 (5 Marks)</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+                    <div>
+                        <p class="font-bold mb-2">26. The first speaker says the mind’s special ability is to…</p>
+                        <label class="radio-label"><input type="radio" name="q26" value="A"> A. create predictions about the future.</label>
+                        <label class="radio-label"><input type="radio" name="q26" value="B"> B. stop thinking whenever it wants.</label>
+                        <label class="radio-label"><input type="radio" name="q26" value="C"> C. see colours outside the brain.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">27. The AI speaker objects mainly to AI being used to…</p>
+                        <label class="radio-label"><input type="radio" name="q27" value="A"> A. support careful thinking.</label>
+                        <label class="radio-label"><input type="radio" name="q27" value="B"> B. make grades easier without learning.</label>
+                        <label class="radio-label"><input type="radio" name="q27" value="C"> C. translate difficult words.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">28. The language speaker says similar words alone are not reliable because they may be…</p>
+                        <label class="radio-label"><input type="radio" name="q28" value="A"> A. too old to pronounce.</label>
+                        <label class="radio-label"><input type="radio" name="q28" value="B"> B. false cognates or borrowed terms.</label>
+                        <label class="radio-label"><input type="radio" name="q28" value="C"> C. written in the same alphabet.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">29. The first speaker compares humans to waves in order to suggest that…</p>
+                        <label class="radio-label"><input type="radio" name="q29" value="A"> A. people may not be separate from the larger whole.</label>
+                        <label class="radio-label"><input type="radio" name="q29" value="B"> B. waves can speak many languages.</label>
+                        <label class="radio-label"><input type="radio" name="q29" value="C"> C. the ocean causes regret.</label>
+                    </div>
+                    <div class="md:col-span-2 border-t border-green-200 pt-4">
+                        <p class="font-bold mb-2">30. In the AI talk, “productive resistance” means the tool should…</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3">
+                            <label class="radio-label"><input type="radio" name="q30" value="A"> A. refuse to help students.</label>
+                            <label class="radio-label"><input type="radio" name="q30" value="B"> B. make useful thinking harder in a constructive way.</label>
+                            <label class="radio-label"><input type="radio" name="q30" value="C"> C. praise every student answer.</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2 Listening -->
+            <section>
+                <div class="part-header">
+                    <span>Part 2: Sentence completion</span>
+                    <span class="text-sm font-normal bg-green-950 px-3 py-1 rounded">Questions 31–35 (5 Marks)</span>
+                </div>
+                
+                <div class="bg-white border-2 border-dashed border-green-300 p-6 rounded-lg shadow-sm font-sans space-y-6 text-lg">
+                    <p><strong>31.</strong> The AI talk says education is not the same as <input type="text" name="q31" class="academic-input w-48 text-center font-bold" autocomplete="off">.</p>
+                    <p><strong>32.</strong> The language talk calls a common ancestor of related languages a <input type="text" name="q32" class="academic-input w-48 text-center font-bold" autocomplete="off">.</p>
+                    <p><strong>33.</strong> The first talk says all suffering is based on the illusion of <input type="text" name="q33" class="academic-input w-48 text-center font-bold" autocomplete="off">.</p>
+                    <p><strong>34.</strong> The AI talk compares checking AI information to reading a food <input type="text" name="q34" class="academic-input w-48 text-center font-bold" autocomplete="off">.</p>
+                    <p><strong>35.</strong> The language talk says the number of languages depends on who is <input type="text" name="q35" class="academic-input w-48 text-center font-bold" autocomplete="off">.</p>
+                </div>
+            </section>
+
+            <!-- SECTION C -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                SECTION C — Writing <span class="text-lg font-normal ml-auto">| 10 marks | Suggested time: 10 minutes</span>
+            </div>
+            <section>
+                <p class="italic text-lg mb-4">Answer <strong>ONE</strong> task. Write 100–120 words. You will be assessed on content, organisation, vocabulary, grammar and communicative achievement. <br><span class="text-red-700 font-bold text-sm">(Note: Writing is manually graded by the instructor).</span></p>
+                
+                <div class="bg-green-50 p-5 rounded border border-green-200 mb-4">
+                    <p class="font-bold mb-2">Option 1 — PET-style email:</p>
+                    <p>Your school wants to allow AI tools in homework. Write an email to your English teacher. Say one advantage, one danger, and one rule students should follow.</p>
+                    <hr class="my-4 border-green-300">
+                    <p class="font-bold mb-2">Option 2 — FCE-style essay:</p>
+                    <p>“Technology can help students learn, but it can also make them think less.” Do you agree? Give reasons and examples from the talks.</p>
+                </div>
+                
+                <textarea id="writing_response" class="textarea-academic h-64" placeholder="Write your chosen response here..."></textarea>
+            </section>
+
+            <!-- SECTION D -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                SECTION D — Speaking-based Response <span class="text-lg font-normal ml-auto">| 5 marks | Suggested time: 5 minutes</span>
+            </div>
+            <section>
+                <p class="italic text-lg mb-4">Write brief notes for a one-minute spoken answer. You do not need full sentences, but your ideas must be clear. <br><span class="text-red-700 font-bold text-sm">(Note: Speaking notes are manually graded).</span></p>
+                
+                <div class="bg-green-50 p-5 rounded border border-green-200 mb-4">
+                    <p class="font-bold">Prompt:</p>
+                    <p>Which talk gives the most useful message for young people today: consciousness, AI learning, or language families? Give two reasons and one example.</p>
+                </div>
+
+                <textarea id="speaking_response" class="textarea-academic h-32" placeholder="Write your speaking notes here..."></textarea>
+            </section>
+
+            <!-- Submission Area -->
+            <div class="mt-14 text-center border-t-2 border-green-200 pt-8 pb-4">
+                <p class="text-green-800 italic mb-4 font-bold text-lg">End of Test. Please check your answers before submitting.</p>
+                <button id="submit-btn" type="submit" class="bg-green-800 hover:bg-green-950 text-white font-bold py-4 px-12 rounded shadow-xl text-xl transition-all transform hover:-translate-y-1 hover:shadow-2xl uppercase tracking-wider border-2 border-green-900">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Report Container (Hidden initially) -->
+    <div id="report-view" class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden mt-8 hidden border-2 border-green-900 mb-16">
+        <!-- Content gets generated via JS -->
+    </div>
+
+    <!-- Javascript Logic for Timer, Grading and Word Export -->
+    <script>
+        // Answer Key based on PDF logic
+        const answerKey = {
+            q1: ["B"], q2: ["A"], q3: ["A"], q4: ["B"], q5: ["A"], q6: ["B"],
+            q7: ["with"], q8: ["to"], q9: ["from"], q10: ["it"], q11: ["but"], q12: ["of"],
+            q13: ["speech"], q14: ["correspondences"], q15: ["misleading"], q16: ["political"], q17: ["certain"],
+            q18: ["B"], q19: ["B"], q20: ["A"], q21: ["B"], q22: ["B"],
+            q23: ["C"], q24: ["E"], q25: ["A"],
+            q26: ["A"], q27: ["B"], q28: ["B"], q29: ["A"], q30: ["B"],
+            q31: ["learning"], q32: ["protolanguage"], q33: ["separation"], q34: ["label"], q35: ["counting"]
+        };
+
+        const sectionRanges = [
+            { title: "Sec A, Part 1: Multiple-choice cloze", start: 1, end: 6, marks: 6 },
+            { title: "Sec A, Part 2: Open cloze", start: 7, end: 12, marks: 6 },
+            { title: "Sec A, Part 3: Word formation", start: 13, end: 17, marks: 5 },
+            { title: "Sec A, Part 4: Multiple choice reading", start: 18, end: 22, marks: 5 },
+            { title: "Sec A, Part 5: Gapped text", start: 23, end: 25, marks: 3 },
+            { title: "Sec B, Part 1: Listening short extracts", start: 26, end: 30, marks: 5 },
+            { title: "Sec B, Part 2: Listening sentence completion", start: 31, end: 35, marks: 5 }
+        ];
+
+        // Timer Logic
+        let timeRemaining = 45 * 60; // 45 minutes
+        let timerInterval;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const timerContainer = document.getElementById('timer-container');
+            if (timeRemaining <= 300) {
+                if (timeRemaining % 2 === 0) {
+                    timerContainer.classList.replace('bg-green-900', 'bg-red-600');
+                } else {
+                    timerContainer.classList.replace('bg-red-600', 'bg-green-900');
+                }
+            }
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            }
+            timeRemaining--;
+        }
+        
+        timerInterval = setInterval(updateTimerDisplay, 1000);
+
+        function isCorrect(userAns, allowedAnswers) {
+            if(!userAns) return false;
+            const cleaned = userAns.trim().toLowerCase();
+            return allowedAnswers.some(ans => ans.toLowerCase() === cleaned);
+        }
+
+        function getFeedbackBadge(correct) {
+            return correct 
+                ? `<span style="display:inline-block; padding: 4px 8px; background-color: #f0fdf4; color: #166534; border-radius: 4px; font-weight: bold; font-family: sans-serif; font-size: 12px; border: 1px solid #22c55e;">&#10004; 1 Mark</span>` 
+                : `<span style="display:inline-block; padding: 4px 8px; background-color: #fef2f2; color: #b91c1c; border-radius: 4px; font-weight: bold; font-family: sans-serif; font-size: 12px; border: 1px solid #ef4444;">&#10008; 0 Marks</span>`;
+        }
+
+        // Escape HTML for textareas
+        function escapeHtml(unsafe) {
+            return (unsafe || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;").replace(/\n/g, "<br>");
+        }
+
+        // Grading Logic
+        function submitTest() {
+            clearInterval(timerInterval);
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').innerText = 'EXAMINATION SUBMITTED';
+            document.getElementById('submit-btn').classList.add('opacity-50', 'cursor-not-allowed');
+
+            const form = document.forms['test-form'];
+            let autoScore = 0;
+            const maxAutoScore = 35; 
+
+            let reportHTML = `
+                <div style="font-family: 'Times New Roman', Times, serif; color: #064e3b; padding: 40px; background-color: #ffffff;">
+                    <div style="text-align: center; border-bottom: 4px double #14532d; padding-bottom: 20px; margin-bottom: 30px;">
+                        <h2 style="font-size: 18px; margin: 0; color: #166534; text-transform: uppercase; letter-spacing: 2px;">PET-FCE Blended Assessment</h2>
+                        <h1 style="font-size: 32px; margin: 10px 0; color: #14532d; text-transform: uppercase;">Official Grading Report</h1>
+                    </div>
+                    
+                    <table style="width: 100%; margin-bottom: 30px; border-collapse: collapse; font-size: 16px;">
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #bbf7d0; width: 50%;"><strong>Candidate Name:</strong> ${document.getElementById('candidateName').value || '<em>Not provided</em>'}</td>
+                            <td style="padding: 10px; border-bottom: 1px solid #bbf7d0; width: 50%;"><strong>Candidate No.:</strong> ${document.getElementById('candidateNo').value || '<em>Not provided</em>'}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding: 15px 10px; font-size: 22px; text-align: center; background-color: #f0fdf4; border: 2px solid #86efac; margin-top: 20px; display: block;">
+                                <strong>Auto-Graded Objective Score (Sections A & B):</strong> <span id="auto-score-placeholder" style="color: #14532d; font-weight: bold;"></span><br>
+                                <span style="font-size: 16px; color: #b91c1c; font-style: italic;">* Final score out of 50 pending manual review of Writing and Speaking sections.</span>
+                            </td>
+                        </tr>
+                    </table>
+            `;
+
+            // Process Objective Sections
+            sectionRanges.forEach(section => {
+                let sectionScore = 0;
+                
+                reportHTML += `
+                    <div style="background-color: #fff; border: 1px solid #86efac; margin-bottom: 25px; border-radius: 4px; overflow: hidden;">
+                        <h3 style="background-color: #14532d; color: #ffffff; padding: 10px 15px; margin: 0; font-size: 16px; text-transform: uppercase;">${section.title}</h3>
+                        <table style="width: 100%; border-collapse: collapse; background-color: #ffffff;">
+                            <thead>
+                                <tr style="background-color: #f0fdf4; border-bottom: 2px solid #86efac;">
+                                    <th style="padding: 8px; text-align: center; border-right: 1px solid #bbf7d0; width: 8%; color: #14532d;">Q#</th>
+                                    <th style="padding: 8px; text-align: left; border-right: 1px solid #bbf7d0; width: 32%; color: #14532d;">Your Answer</th>
+                                    <th style="padding: 8px; text-align: left; border-right: 1px solid #bbf7d0; width: 32%; color: #14532d;">Correct Answer</th>
+                                    <th style="padding: 8px; text-align: center; width: 28%; color: #14532d;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                for(let i = section.start; i <= section.end; i++) {
+                    const qName = `q${i}`;
+                    const correctAnswers = answerKey[qName];
+                    let userAnswer = "";
+                    
+                    const radioCheck = document.querySelector(`input[name="${qName}"]:checked`);
+                    if(radioCheck) {
+                        userAnswer = radioCheck.value;
+                    } else if(form.elements[qName]) {
+                        userAnswer = form.elements[qName].value.trim();
+                    }
+
+                    const correct = isCorrect(userAnswer, correctAnswers);
+                    if(correct) {
+                        sectionScore += 1;
+                        autoScore += 1;
+                    }
+
+                    const displayUserAnswer = userAnswer ? userAnswer : '<em style="color: #9ca3af;">No Answer</em>';
+                    const displayCorrectAnswer = correctAnswers.join(' / ');
+                    const rowBg = i % 2 === 0 ? '#fafafa' : '#ffffff';
+
+                    reportHTML += `
+                        <tr style="background-color: ${rowBg}; border-bottom: 1px solid #bbf7d0;">
+                            <td style="padding: 10px; text-align: center; border-right: 1px solid #bbf7d0; font-weight: bold; color: #14532d;">${i}</td>
+                            <td style="padding: 10px; border-right: 1px solid #bbf7d0; color: ${correct ? '#166534' : '#b91c1c'}; font-weight: ${correct ? 'bold' : 'normal'}; font-family: sans-serif;">${displayUserAnswer}</td>
+                            <td style="padding: 10px; border-right: 1px solid #bbf7d0; color: #166534; font-weight: bold; font-family: sans-serif;">${displayCorrectAnswer}</td>
+                            <td style="padding: 10px; text-align: center;">${getFeedbackBadge(correct)}</td>
+                        </tr>
+                    `;
+                }
+
+                reportHTML += `
+                            </tbody>
+                            <tfoot>
+                                <tr style="background-color: #f0fdf4;">
+                                    <td colspan="4" style="padding: 12px; text-align: right; font-weight: bold; color: #14532d; border-top: 2px solid #86efac;">
+                                        Section Score: ${sectionScore} / ${section.marks} Marks
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                `;
+            });
+
+            // Append subjective items for manual review
+            const writingText = escapeHtml(document.getElementById('writing_response').value);
+            const speakingText = escapeHtml(document.getElementById('speaking_response').value);
+
+            reportHTML += `
+                <div style="background-color: #fff; border: 1px solid #fca5a5; margin-bottom: 25px; border-radius: 4px; overflow: hidden;">
+                    <h3 style="background-color: #991b1b; color: #ffffff; padding: 10px 15px; margin: 0; font-size: 16px; text-transform: uppercase;">Manual Grading Required: Writing & Speaking</h3>
+                    
+                    <div style="padding: 15px; border-bottom: 1px solid #fca5a5; background-color: #fef2f2;">
+                        <h4 style="margin: 0 0 10px 0; color: #7f1d1d;">Section C — Writing (Out of 10 marks)</h4>
+                        <div style="background-color: #fff; padding: 15px; border: 1px solid #fecaca; min-height: 100px; font-family: 'Times New Roman', serif;">
+                            ${writingText ? writingText : '<em style="color: gray;">No response provided.</em>'}
+                        </div>
+                        <p style="text-align: right; margin: 10px 0 0 0; font-weight: bold; color: #7f1d1d;">Teacher Score: ____ / 10</p>
+                    </div>
+
+                    <div style="padding: 15px; background-color: #fef2f2;">
+                        <h4 style="margin: 0 0 10px 0; color: #7f1d1d;">Section D — Speaking-based Notes (Out of 5 marks)</h4>
+                        <div style="background-color: #fff; padding: 15px; border: 1px solid #fecaca; min-height: 80px; font-family: 'Times New Roman', serif;">
+                            ${speakingText ? speakingText : '<em style="color: gray;">No response provided.</em>'}
+                        </div>
+                        <p style="text-align: right; margin: 10px 0 0 0; font-weight: bold; color: #7f1d1d;">Teacher Score: ____ / 5</p>
+                    </div>
+                </div>
+            `;
+
+            reportHTML = reportHTML.replace('<span id="auto-score-placeholder" style="color: #14532d; font-weight: bold;"></span>', 
+                `${autoScore} / ${maxAutoScore}`
+            );
+
+            reportHTML += `
+                <div style="margin-top: 30px; text-align: center; font-style: italic; color: #14532d; border-top: 1px solid #86efac; padding-top: 20px;">
+                    <p>*** END OF OFFICIAL REPORT ***</p>
+                </div>
+            </div>`;
+
+            // Display report
+            const reportView = document.getElementById('report-view');
+            reportView.innerHTML = reportHTML + `
+                <div class="p-8 text-center bg-green-50 border-t-4 border-green-900" id="download-btn-wrapper">
+                    <button id="download-btn" onclick="exportToDoc()" class="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded shadow-lg inline-flex items-center transition-colors text-lg uppercase tracking-wider">
+                        <svg class="fill-current w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+                        Download Report as Word Document
+                    </button>
+                </div>
+            `;
+            
+            window.reportSourceCode = reportHTML;
+
+            reportView.classList.remove('hidden');
+            setTimeout(() => {
+                reportView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Export HTML to MS Word Document (.doc)
+        function exportToDoc() {
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>PET-FCE Exam Report</title></head><body>";
+            const footer = "</body></html>";
+            const sourceHTML = header + window.reportSourceCode + footer;
+            
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            
+            let candidateName = document.getElementById('candidateName').value.replace(/[^a-zA-Z0-9]/g, '_');
+            if(!candidateName) candidateName = "Candidate";
+            link.download = `PET_FCE_Exam_Report_${candidateName}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
